@@ -8,6 +8,7 @@ PWA lease tenant portal backed by an ERPNext (Frappe) custom app, "Lease Managem
 /pwa          React + Vite + Tailwind CSS PWA (tenant + Utility Site Officer UI)
 /middleware   Node.js Web Push (VAPID) service, triggered by ERPNext
 /docs         Project plan and ERPNext server-side implementation guide
+/deploy       nginx vhost, systemd unit, and step-by-step production deploy guide
 ```
 
 ## Getting started
@@ -33,3 +34,8 @@ npm run dev
 Follow [`docs/erpnext-server-plan.md`](docs/erpnext-server-plan.md) — Doctype JSON for `Utility Reading`, `Announcement`, `Push Subscription`, role fixtures, `hooks.py`/`tasks.py`, and whitelisted `api.py` methods.
 
 Branding assets in `pwa/public/branding/` are placeholders — see that folder's README for what to replace before shipping.
+
+## Production deployment
+
+See [`deploy/README.md`](deploy/README.md) for the full HTTPS deployment guide — nginx vhost,
+systemd service for the middleware, and the certbot setup for `tenantportal.amlgroupofcompanies.com`.

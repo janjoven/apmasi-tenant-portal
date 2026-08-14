@@ -92,6 +92,6 @@ app.post('/notify/broadcast', requireErpSecret, async (req, res) => {
   res.json({ status: 'sent', recipients: subs.length })
 })
 
-app.listen(config.port, () => {
-  console.log(`Push middleware listening on :${config.port}`)
+app.listen(config.port, config.host, () => {
+  console.log(`Push middleware listening on ${config.host}:${config.port}`)
 })

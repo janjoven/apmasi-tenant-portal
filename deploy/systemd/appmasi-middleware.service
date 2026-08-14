@@ -1,0 +1,24 @@
+[Unit]
+Description=APPMASI push notification middleware
+After=network.target
+
+[Service]
+Type=simple
+# Fill in: absolute path to this repo's middleware/ directory on the server.
+WorkingDirectory=<MIDDLEWARE_PATH>
+ExecStart=/usr/bin/node dist/server.js
+Restart=on-failure
+RestartSec=5
+
+# Runs as a dedicated, unprivileged user rather than root — create it once with:
+#   sudo useradd --system --no-create-home --shell /usr/sbin/nologin appmasi
+User=appmasi
+Group=appmasi
+
+# config.ts loads middleware/.env itself via dotenv, so no EnvironmentFile is
+# required here — just make sure that file exists and is not world-readable:
+#   chmod 600 <MIDDLEWARE_PATH>/.env
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

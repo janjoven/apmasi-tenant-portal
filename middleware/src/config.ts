@@ -7,6 +7,9 @@ function required(name: string): string {
 }
 
 export const config = {
+  // Loopback by default — in production this sits behind nginx and should
+  // never be reachable directly from outside the box.
+  host: process.env.HOST ?? '127.0.0.1',
   port: Number(process.env.PORT ?? 4000),
   frappeBaseUrl: required('FRAPPE_BASE_URL'),
   frappeApiKey: required('FRAPPE_API_KEY'),
