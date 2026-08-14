@@ -35,7 +35,27 @@ async function main() {
     .png(PNG_OPTS)
     .toFile(`${OUT_DIR}/icon-maskable.png`)
 
-  console.log('Generated icon-192.png, icon-512.png, icon-maskable.png')
+  // Apple touch icon: iOS applies its own corner rounding and never respects alpha
+  // (transparent areas render solid black), so this needs the same opaque-canvas
+  // treatment as the maskable icon, just at Apple's 180x180 size and with the mark
+  // filling more of the frame since iOS doesn't crop as aggressively as Android's masks.
+  const appleSize = 180
+  const appleMarkSize = Math.round(appleSize * 0.8)
+  const appleMark = await sharp(SRC).resize(appleMarkSize, appleMarkSize, { fit: 'cover' }).png().toBuffer()
+
+  await sharp({
+    create: {
+      width: appleSize,
+      height: appleSize,
+      channels: 4,
+      background: { r: 0xe8, g: 0xe8, b: 0xe7, alpha: 1 },
+    },
+  })
+    .composite([{ input: appleMark, gravity: 'center' }])
+    .png(PNG_OPTS)
+    .toFile(`${OUT_DIR}/apple-touch-icon.png`)
+
+  console.log('Generated icon-192.png, icon-512.png, icon-maskable.png, apple-touch-icon.png')
 }
 
 main()

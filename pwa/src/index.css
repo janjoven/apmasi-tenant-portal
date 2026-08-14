@@ -13,12 +13,30 @@
   --font-sans: 'Inter Variable', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
+html {
+  /* iOS Safari shows a gray flash on tap by default; buttons/links handle their
+     own pressed states via Tailwind, so the native highlight is just noise. */
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   @apply bg-gray-50 text-gray-900 antialiased;
+  overscroll-behavior-y: none;
 }
 
 #root {
   min-height: 100svh;
+}
+
+/* iOS Safari auto-zooms the page on focus for any text input under 16px — this
+   keeps the visual size from Tailwind's text-sm everywhere else while dodging
+   that behavior specifically on the small screens where it fires. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 @keyframes toast-in {
